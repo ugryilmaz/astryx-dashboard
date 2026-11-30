@@ -1,7 +1,7 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import DataDashboardPage from "../pages/DataDashboardPage";
+import { TableFilter } from "../pages/TableFilter";
 
-export const Route = createFileRoute("/dashboard")({
+export const Route = createFileRoute("/list")({
   beforeLoad: ({ context, location }) => {
     console.log(context);
     if (!context.auth) {
@@ -13,5 +13,5 @@ export const Route = createFileRoute("/dashboard")({
       });
     }
   },
-  component: () => <DataDashboardPage />,
+  component: () => <TableFilter />,
 });

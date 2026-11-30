@@ -25,7 +25,9 @@ if (!rootElement.innerHTML) {
     <StrictMode>
       <Theme theme={neutralTheme}>
         <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} context={authContext} />
+          <main className="min-h-screen">
+            <RouterProvider router={router} context={authContext} />
+          </main>
         </QueryClientProvider>
       </Theme>
     </StrictMode>,
