@@ -24,7 +24,7 @@ if (!rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement);
   root.render(
     <StrictMode>
-      <Theme theme={neutralTheme} mode="light">
+      <Theme theme={neutralTheme} mode="dark">
         <QueryClientProvider client={queryClient}>
           <main className="min-h-screen">
             <RouterProvider router={router} context={authContext} />
