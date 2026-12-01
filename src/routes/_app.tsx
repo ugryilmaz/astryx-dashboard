@@ -9,7 +9,7 @@ const AppLayout = () => {
   const pageTitle = useRouterState({
     select: (state) =>
       state.matches[state.matches.length - 1]?.staticData.title ??
-      "Page not found",
+      "Sayfa bulunamadı",
   });
 
   return (

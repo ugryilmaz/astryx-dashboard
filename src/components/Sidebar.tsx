@@ -8,13 +8,13 @@ import {
   SideNavItem,
   SideNavSection,
 } from "@astryxdesign/core/SideNav";
-import { AstryxMarkIcon, HomeIcon, SearchIcon } from "./icon";
+import { AstryxMarkIcon, HomeIcon, SearchIcon } from "./Icon";
 
 const sections = [
   {
-    title: "Workspace",
+    title: "Çalışma Alanı",
     items: [
-      { label: "Dashboard", href: "/", icon: HomeIcon, badge: undefined },
+      { label: "Kontrol Paneli", href: "/", icon: HomeIcon, badge: undefined },
     ],
   },
 ] as const;
@@ -60,8 +60,8 @@ export function Sidebar() {
       <SearchIcon aria-hidden="true" />
       <input
         ref={searchInputRef}
-        aria-label="Search navigation"
-        placeholder="Search navigation"
+        aria-label="Gezinmede ara"
+        placeholder="Gezinmede ara"
         value={query}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -81,8 +81,8 @@ export function Sidebar() {
               </span>
             }
             superheading="ASTRYX"
-            heading="Workspace"
-            subheading="Team space"
+            heading="Çalışma Alanı"
+            subheading="Ekip alanı"
             headingHref="/"
           />
         </div>
@@ -104,7 +104,7 @@ export function Sidebar() {
           </SideNavSection>
         ))
       ) : (
-        <p className="app-sidebar-empty">No sections found</p>
+        <p className="app-sidebar-empty">Bölüm bulunamadı</p>
       )}
     </SideNav>
   );

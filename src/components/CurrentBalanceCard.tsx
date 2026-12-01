@@ -5,24 +5,46 @@ import {
   ArrowUpRightIcon,
   ChartBarSquareIcon,
 } from "@heroicons/react/24/outline";
+import { useQuery } from "@tanstack/react-query";
+import { getBalancePeriods } from "../data/data";
 import { formatCurrency } from "../utils/formatCurrency";
 
 const gaugePath = "M 50 178 A 130 130 0 0 1 310 178";
 
-type BalancePeriod = {
-  label: string;
-  balance: number;
-  change: number;
-  average: number;
-  progress: number;
-};
-
-type CurrentBalanceCardProps = {
-  periods: BalancePeriod[];
-};
-
-export function CurrentBalanceCard({ periods }: CurrentBalanceCardProps) {
+export function CurrentBalanceCard() {
+  const {
+    data: periods,
+    isPending,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
+    queryKey: ["balance-periods"],
+    queryFn: getBalancePeriods,
+  });
   const [periodIndex, setPeriodIndex] = useState(0);
+
+  if (isPending) {
+    return (
+      <section className="balance-card" aria-labelledby="balance-card-title">
+        <h2 id="balance-card-title">Güncel bakiye</h2>
+        <p role="status">Bakiye verileri yükleniyor...</p>
+      </section>
+    );
+  }
+
+  if (isError) {
+    return (
+      <section className="balance-card" aria-labelledby="balance-card-title">
+        <h2 id="balance-card-title">Güncel bakiye</h2>
+        <p role="alert">Bakiye verileri alınamadı: {error.message}</p>
+        <button type="button" onClick={() => refetch()}>
+          Yeniden dene
+        </button>
+      </section>
+    );
+  }
+
   const period = periods[periodIndex];
   const markerAngle = Math.PI + Math.PI * period.progress;
   const markerX = 180 + 82 * Math.cos(markerAngle);
@@ -39,20 +61,20 @@ export function CurrentBalanceCard({ periods }: CurrentBalanceCardProps) {
     <section className="balance-card" aria-labelledby="balance-card-title">
       <header className="balance-card-header">
         <div>
-          <h2 id="balance-card-title">Current balance</h2>
+          <h2 id="balance-card-title">Güncel bakiye</h2>
           <p>{period.label}</p>
         </div>
         <div className="balance-card-controls">
           <button
             type="button"
-            aria-label="Previous period"
+            aria-label="Önceki dönem"
             onClick={() => movePeriod(-1)}
           >
             <ArrowLeftIcon aria-hidden="true" />
           </button>
           <button
             type="button"
-            aria-label="Next period"
+            aria-label="Sonraki dönem"
             onClick={() => movePeriod(1)}
           >
             <ArrowRightIcon aria-hidden="true" />
@@ -68,12 +90,12 @@ export function CurrentBalanceCard({ periods }: CurrentBalanceCardProps) {
         <div className="balance-details">
           <p className="balance-change">
             <strong>{period.change}%</strong>
-            <span aria-label="increased">
+            <span aria-label="artış">
               <ArrowUpRightIcon aria-hidden="true" />
             </span>
           </p>
           <p className="balance-average">
-            Avg. score: {formatCurrency(period.average)}
+            Ort. puan: {formatCurrency(period.average)}
           </p>
         </div>
 
@@ -81,7 +103,7 @@ export function CurrentBalanceCard({ periods }: CurrentBalanceCardProps) {
           className="balance-gauge"
           viewBox="0 0 360 260"
           role="img"
-          aria-label={`Balance ${formatCurrency(period.balance)}, ${period.change}% change`}
+          aria-label={`Bakiye ${formatCurrency(period.balance)}, %${period.change} değişim`}
         >
           <defs>
             <pattern

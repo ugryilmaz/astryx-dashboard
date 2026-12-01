@@ -72,17 +72,17 @@ const contentStyle: CSSProperties = {
 };
 
 const schema = z.object({
-  email: z.email("Enter a valid email address"),
+  email: z.email("Geçerli bir e-posta adresi girin"),
   password: z
     .string()
-    .min(1, "Password is required")
-    .min(6, "Password must be at least 6 characters"),
+    .min(1, "Şifre gerekli")
+    .min(6, "Şifre en az 6 karakter olmalıdır"),
 });
 
 export default function LoginSimple() {
   const loginMutation = useMutation({
     mutationFn: async (credentials: { email: string; password: string }) => {
-      console.log("Login values:", credentials);
+      console.log("Giriş değerleri:", credentials);
     },
     onSuccess: () => {
       loginMutation.reset();
@@ -121,9 +121,9 @@ export default function LoginSimple() {
           <VStack gap={4} hAlign="stretch">
             {/* Header */}
             <VStack gap={1} hAlign="center">
-              <Heading level={2}>Welcome back</Heading>
+              <Heading level={2}>Tekrar hoş geldiniz</Heading>
               <Text type="body" color="secondary" size="sm">
-                Sign in to your account
+                  Hesabınıza giriş yapın
               </Text>
             </VStack>
 
@@ -142,7 +142,7 @@ export default function LoginSimple() {
                     name="email"
                     children={(field) => (
                       <TextInput
-                        label="Email"
+                        label="E-posta"
                         isLabelHidden
                         type="email"
                         placeholder="name@company.com"
@@ -169,9 +169,9 @@ export default function LoginSimple() {
                       name="password"
                       children={(field) => (
                         <TextInput
-                          label="Password"
+                          label="Şifre"
                           isLabelHidden
-                          placeholder="Enter your password"
+                          placeholder="Şifrenizi girin"
                           type="password"
                           value={state.values.password}
                           isDisabled={loginMutation.isPending}
@@ -204,7 +204,7 @@ export default function LoginSimple() {
                           color="secondary"
                           type="supporting"
                         >
-                          Forgot password?
+                          Şifremi unuttum?
                         </Link>
                       </VStack>
                     )}
@@ -213,7 +213,7 @@ export default function LoginSimple() {
 
                 {/* Login button */}
                 <Button
-                  label="Login"
+                  label="Giriş yap"
                   variant="primary"
                   size="lg"
                   type="submit"
@@ -223,18 +223,18 @@ export default function LoginSimple() {
             </form>
 
             {/* Divider */}
-            <Divider label="Or continue with" />
+            <Divider label="Şununla devam et" />
 
             {/* Social buttons */}
             <VStack gap={3} hAlign="stretch">
               <Button
-                label="Login with Apple"
+                label="Apple ile giriş yap"
                 variant="secondary"
                 icon={<AppleIcon />}
                 size="lg"
               />
               <Button
-                label="Login with Google"
+                label="Google ile giriş yap"
                 variant="secondary"
                 icon={<GoogleIcon />}
                 size="lg"
@@ -244,9 +244,9 @@ export default function LoginSimple() {
             {/* Sign up link */}
             <VStack hAlign="center">
               <Text type="supporting" color="secondary">
-                Don&apos;t have an account?{" "}
+                Hesabınız yok mu?{" "}
                 <Link href="#" type="supporting">
-                  Sign up
+                  Kayıt ol
                 </Link>
               </Text>
             </VStack>
@@ -256,13 +256,13 @@ export default function LoginSimple() {
         {/* Terms */}
         <VStack hAlign="center" width="100%">
           <Text type="supporting" color="secondary" justify="center">
-            By clicking continue, you agree to our{" "}
+            Devam ederek{" "}
             <Link href="#" type="supporting">
-              Terms of Service
+              Hizmet Şartları
             </Link>{" "}
-            and{" "}
+            ve{" "}
             <Link href="#" type="supporting">
-              Privacy Policy
+              Gizlilik Politikası
             </Link>
             .
           </Text>
